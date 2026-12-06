@@ -1,582 +1,480 @@
+<div align="center">
+
 # 🍳 Cuisinart Documentation Archive
 
-### 📚 A growing collection of Cuisinart product manuals, technical documentation, product knowledge, and resources for education, research, repair, and AI development.
+### 📚 A growing, community-minded collection of Cuisinart product manuals and technical documentation, for education, repair, research, and responsible AI experimentation.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python">
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/Playwright-Chromium-2EAD33?logo=playwright&logoColor=white" alt="Playwright">
-  <img src="https://img.shields.io/badge/Content-PDF%20Documentation-red?logo=adobeacrobatreader&logoColor=white" alt="PDF Documentation">
-  <img src="https://img.shields.io/badge/Purpose-Education%20%7C%20Research%20%7C%20AI-purple" alt="Project Purpose">
+  <img src="https://img.shields.io/badge/Content-PDF%20Manuals-red?logo=adobeacrobatreader&logoColor=white" alt="PDF Manuals">
+  <img src="https://img.shields.io/badge/Purpose-Education%20%7C%20Repair%20%7C%20Research%20%7C%20AI-purple" alt="Purpose">
+  <img src="https://img.shields.io/badge/Contributions-Welcome-brightgreen" alt="Contributions welcome">
 </p>
 
-Welcome! 👋
+**[Why it matters](#-why-does-this-project-matter) · [Quick start](#-quick-start) · [Use it every day](#-how-everyone-can-use-this-archive-every-day) · [Build with it](#-what-can-we-build-with-this-data) · [Roadmap](#-roadmap) · [Contribute](#-contributing)**
 
-This project aims to build a centralized, organized, and accessible archive of Cuisinart product documentation.
-
-Modern appliances are often accompanied by valuable documentation: operating instructions, installation guides, troubleshooting procedures, maintenance recommendations, safety information, technical specifications, and more.
-
-Unfortunately, this information can become difficult to locate over time.
-
-Products get discontinued. Websites get redesigned. Individual documentation links move. Older manuals become harder to find. Information that could help someone repair an appliance or understand how it works can gradually disappear from convenient public access.
-
-**The goal of this project is simple: collect, organize, and preserve publicly accessible Cuisinart documentation so that useful product knowledge can be easier to discover, study, search, and analyze.** ❤️
-
-And this is about much more than downloading PDF files.
-
-A well-organized technical documentation archive can become a valuable resource for education, appliance repair, engineering research, information retrieval, and responsible AI experimentation.
+</div>
 
 ---
 
-## 🌟 Why Does This Project Matter?
+## 📑 Table of Contents
 
-Think about purchasing an appliance several years ago.
+1. [Welcome](#-welcome)
+2. [Why does this project matter?](#-why-does-this-project-matter)
+3. [How everyone can use this archive every day](#-how-everyone-can-use-this-archive-every-day)
+4. [Project goals](#-project-goals)
+5. [How it works](#-how-it-works)
+6. [Quick start](#-quick-start)
+7. [Project structure](#-project-structure)
+8. [Being a good web citizen](#-being-a-good-web-citizen)
+9. [What can we build with this data?](#-what-can-we-build-with-this-data)
+10. [Recommended data-processing pipeline](#-recommended-data-processing-pipeline)
+11. [Starter code](#-starter-code)
+12. [Troubleshooting](#-troubleshooting)
+13. [FAQ](#-faq)
+14. [Roadmap](#-roadmap)
+15. [Contributing](#-contributing)
+16. [Copyright, responsible use, and disclaimer](#-copyright-responsible-use-and-disclaimer)
+17. [The bigger picture](#-the-bigger-picture)
 
-You might eventually need to:
+---
 
-- 🔧 Repair something that stopped working.
+## 👋 Welcome
+
+Appliances come with valuable documentation: operating instructions, assembly guides, cleaning and maintenance advice, troubleshooting steps, safety warnings, and specifications.
+
+But over time that information gets harder to find. Products are discontinued. Websites get redesigned. Links break. Older manuals quietly disappear from convenient public access.
+
+**This project exists to collect, organize, and make it easier to work with publicly accessible Cuisinart documentation, so that useful product knowledge can be discovered, studied, searched, and preserved.** ❤️
+
+And it is about much more than downloading PDFs. A well-organized documentation archive can become a resource for **education, appliance repair, engineering study, information retrieval, accessibility, and responsible AI experimentation.**
+
+> 📌 **At a glance**
+>
+> |                  |                                                                                   |
+> | ---------------- | --------------------------------------------------------------------------------- |
+> | **What it is**   | A Python + Playwright scraper and the archive of PDFs it collects                 |
+> | **Source**       | The official [Cuisinart manuals page](https://www.cuisinart.com/support/manuals/) |
+> | **Output**       | PDF manuals saved in the local `PDFs/` directory                                  |
+> | **Who it's for** | Owners, students, teachers, repair people, developers, researchers, archivists    |
+> | **Status**       | Active and growing, see the [roadmap](#-roadmap)                                  |
+
+---
+
+## 🌟 Why does this project matter?
+
+Imagine you bought a food processor, blender, or coffee maker several years ago. Eventually you might need to:
+
+- 🔧 Fix something that stopped working.
 - 📖 Find the original operating instructions.
-- 🧰 Understand how to maintain the appliance.
-- ⚠️ Look up an important safety warning.
-- 🔍 Identify a replacement part.
-- 🧑‍🏫 Learn how a particular appliance operates.
-- 🤖 Search technical documentation using an AI assistant.
+- 🧽 Learn the right way to clean or descale it.
+- ⚠️ Re-read an important safety warning.
+- 🔍 Identify a replacement part or accessory.
+- 🧑‍🏫 Understand how it actually works.
+- 🤖 Ask an AI assistant a question about it, and get an answer based on the real manual.
 
-The information might already exist somewhere online, but finding the correct document can be frustrating.
+The answer probably exists somewhere online, but finding the _correct document for your exact model_ can be frustrating. This archive makes that information easier to collect, keep, and use.
 
-This archive aims to make that information easier to collect and work with.
+### 🔧 1. Repair and maintenance
 
-### 🔧 1. Helping People Repair and Maintain Their Appliances
+Manuals commonly cover:
 
-One of the most practical benefits of preserving product documentation is helping people understand and maintain the appliances they already own.
-
-Product manuals can contain information about:
-
-- Operating procedures.
-- Cleaning and maintenance.
+- Operating procedures and recommended settings.
+- Cleaning, care, and descaling.
 - Troubleshooting common problems.
-- Assembly and installation.
-- Component descriptions.
-- Product specifications.
+- Assembly and component descriptions.
+- Specifications and rated operating conditions.
 - Safety precautions.
-- Warranty information.
-- Recommended operating conditions.
+- Warranty terms.
 
-When this information is searchable and organized, it becomes easier for owners, technicians, and researchers to locate relevant instructions.
+When this information is organized and searchable, owners and technicians can quickly find the manufacturer's own guidance instead of sifting through dozens of unreliable websites.
 
-For example:
+> ⚠️ **Safety first:** Manuals are not a substitute for professional repair training. Electrical appliances involve electricity, heat, sharp blades, and moving parts. Always follow the manufacturer's safety instructions and use a qualified technician for anything beyond your competence.
 
-**Someone has an appliance that is not operating correctly.**
+### 📚 2. Preserving product knowledge
 
-Instead of searching through dozens of websites, they could eventually search a structured documentation archive for:
+A product may be sold for only a few years, but the knowledge needed to operate and maintain it stays useful for decades. Preserved manuals form a historical record of:
 
-- The product model.
-- The relevant manual.
-- The troubleshooting section.
-- The manufacturer's recommended checks.
-- Relevant maintenance instructions.
+- Product generations and model lineages.
+- Changes in design and features.
+- Evolving safety recommendations.
+- Operating procedures and specifications.
+- How consumer-appliance technology developed over time.
 
-This can save time and help people make better-informed decisions.
+### 🎓 3. Education and learning
 
-> ⚠️ Important: Product manuals are not substitutes for professional repair training. Electrical appliances can present risks involving electricity, heat, sharp components, and other hazards. Always follow manufacturer safety instructions and use qualified technicians for repairs beyond your competence.
+Real technical documents are excellent teaching material. They show how manufacturers communicate complex information to ordinary people, which is something textbooks rarely do.
 
-### 📚 2. Preserving Product Knowledge
+| Subject                          | How the documentation helps                                 |
+| -------------------------------- | ----------------------------------------------------------- |
+| Mechanical engineering           | Study components, assemblies, and operating principles      |
+| Electrical engineering           | Examine electrical safety guidance and ratings              |
+| Product design                   | Compare design choices across generations                   |
+| Technical writing                | Analyze how instructions and warnings are written           |
+| Human factors / UX               | Evaluate how clear, usable, and accessible instructions are |
+| Information technology           | Build document search and indexing systems                  |
+| Data science                     | Extract, clean, classify, and analyze documents             |
+| Computer science                 | Practice document processing and retrieval                  |
+| Technical & vocational education | Create exercises around real manuals                        |
+| Language learning                | Learn technical vocabulary from real instructions           |
 
-Documentation is a form of technical knowledge.
+### 🤖 4. AI and machine learning (responsibly)
 
-A product may only be manufactured for a limited period, but the information needed to understand, operate, and maintain it can remain useful for decades.
+Structured documentation is a great source of grounded knowledge for AI-powered tools.
 
-Preserving manuals helps create a historical record of:
-
-- Product generations.
-- Changes in product design.
-- Manufacturing specifications.
-- Operating procedures.
-- Safety recommendations.
-- Technology evolution.
-- Differences between product models.
-
-This is particularly useful when researching older products or comparing how appliance technology has evolved.
-
-### 🎓 3. Education and Learning
-
-Technical manuals are excellent learning materials.
-
-Students and educators can use this collection to explore real-world engineering documentation instead of relying exclusively on theoretical examples.
-
-Potential educational applications include:
-
-| Subject                | How the documentation can help                                        |
-| ---------------------- | --------------------------------------------------------------------- |
-| Mechanical Engineering | Understand appliance components, assemblies, and operating principles |
-| Electrical Engineering | Study electrical safety instructions and manufacturer specifications  |
-| Product Design         | Compare product generations and design characteristics                |
-| Technical Writing      | Examine how manufacturers communicate complex instructions            |
-| Information Technology | Build document search engines and indexing systems                    |
-| Data Science           | Extract, clean, classify, and analyze documentation                   |
-| Computer Science       | Develop document processing and retrieval applications                |
-| Technical Education    | Create exercises based on real product documentation                  |
-
-Students could also build projects around document classification, information extraction, OCR, semantic search, and knowledge graphs.
-
-### 🤖 4. Artificial Intelligence and Machine Learning
-
-One of the most exciting opportunities is using structured documentation as a source of knowledge for AI-powered applications.
-
-Large collections of technical documents can be transformed into useful datasets for experimentation, provided that their licensing and usage permissions allow it.
-
-Potential AI applications include:
-
-#### 💬 AI-powered documentation assistant
+#### 💬 Documentation assistant
 
 Imagine asking:
 
 - "How do I clean this appliance?"
 - "What does this warning mean?"
-- "Where can I find the operating instructions?"
-- "What maintenance does this product require?"
-- "What does this manual say about installation?"
+- "How should I assemble this?"
+- "What maintenance does this model need?"
 
-An AI assistant could retrieve relevant passages from the appropriate manual and provide an answer with page references.
+An assistant could retrieve the relevant passage from the correct manual and answer **with page references**, relying on the manufacturer's documentation instead of generic internet knowledge.
 
-Rather than relying on generic internet knowledge, the assistant could use the manufacturer's documentation as its primary source.
+#### 🔎 Semantic search
 
-#### 🔎 Semantic document search
-
-Traditional search engines usually depend on matching keywords.
-
-Semantic search can retrieve documents based on meaning.
-
-For example, someone might search:
-
-`My appliance is overheating.`
-
-A semantic search system could identify relevant passages discussing:
-
-- Temperature warnings.
-- Ventilation.
-- Operating limits.
-- Cleaning requirements.
-- Manufacturer troubleshooting instructions.
-
-Even when the original manual uses different wording, semantic retrieval can help locate relevant information.
+Keyword search needs the exact words. Semantic search understands meaning. Searching _"my appliance smells hot"_ could surface passages about overheating, ventilation, operating limits, and cleaning, even if the manual never uses those exact words.
 
 #### 🧠 Retrieval-Augmented Generation (RAG)
 
-RAG is particularly suitable for technical documentation.
-
-A typical workflow looks like this:
+RAG fits technical documentation especially well:
 
 1. Collect the PDF manuals.
 2. Extract their text.
-3. Preserve page numbers and document metadata.
-4. Divide the text into meaningful sections.
+3. Preserve page numbers and metadata.
+4. Split the text into meaningful sections.
 5. Convert sections into vector embeddings.
 6. Store the embeddings in a vector database.
 7. Retrieve relevant passages when someone asks a question.
-8. Provide the retrieved information to an AI model.
-9. Generate an answer with references to the original documentation.
-
-The result is a documentation assistant that can answer questions using specific source documents.
-
-Example architecture:
+8. Give the retrieved passages to an AI model.
+9. Generate an answer that cites the original documents.
 
 ```text
-             📚 PDF Archive
-                   |
-                   v
-          📄 Document Processing
-                   |
-                   v
-             🔍 Text Extraction
-                   |
-                   v
-           ✂️ Document Chunking
-                   |
-                   v
-            🧠 Embeddings
-                   |
-                   v
-             🗄️ Vector Database
-                   |
-                   v
-             💬 User Question
-                   |
-                   v
-           🔎 Relevant Retrieval
-                   |
-                   v
-             🤖 Language Model
-                   |
-                   v
-         📖 Answer + Source References
+          📚 PDF Archive
+                |
+                v
+       📄 Text Extraction (+ OCR)
+                |
+                v
+        ✂️ Chunking by section
+                |
+                v
+          🧠 Embeddings
+                |
+                v
+         🗄️ Vector Database
+                |
+                v
+          💬 User Question
+                |
+                v
+        🔎 Relevant Retrieval
+                |
+                v
+          🤖 Language Model
+                |
+                v
+     📖 Answer + Page References
 ```
 
-#### 🏋️ Machine Learning and AI Training Research
+#### 🏋️ Research
 
-The collected documents may also support research into:
+The collection can support research into document classification, terminology extraction, named-entity recognition, model-number identification, table extraction, layout understanding, OCR accuracy, technical question answering, and retrieval evaluation.
 
-- Document classification.
-- Technical terminology extraction.
-- Named entity recognition.
-- Product and model identification.
-- Table extraction.
-- Instruction recognition.
-- OCR accuracy.
-- Document layout understanding.
-- Technical question answering.
-- Information retrieval evaluation.
-
-Possible experiments include training or evaluating models to identify product models, categorize manual sections, extract specifications, or distinguish maintenance instructions from safety warnings.
-
-**Important distinction:** Having access to PDF files does not automatically grant permission to use their contents for model training or redistribution. Review the applicable copyright, licensing, and website terms before using the documents in training datasets or publishing derivative collections. RAG and internal research also need to respect applicable usage rights.
+> ⚖️ **Important distinction:** Having access to a PDF does **not** automatically give you permission to use it for model training or to redistribute it. Review the applicable copyright, licensing, and website terms first. See [Copyright and responsible use](#-copyright-responsible-use-and-disclaimer).
 
 ---
 
-## 🚀 Project Goals
+## 🏡 How everyone can use this archive every day
 
-The project is intended to grow into a useful documentation resource.
+You don't need to be a programmer to benefit. Here are practical ways different people can put this documentation to work, for themselves and for their communities.
 
-| Goal               | Description                                               |
-| ------------------ | --------------------------------------------------------- |
-| 📥 Collection      | Discover and download available product manuals           |
-| 🗂️ Organization    | Keep documentation in a centralized location              |
-| 🔍 Discoverability | Make documents easier to locate                           |
-| 📖 Preservation    | Help preserve access to historical product knowledge      |
-| 🎓 Education       | Support learning and technical research                   |
-| 🔧 Maintenance     | Make manufacturer instructions easier to find             |
-| 🤖 AI Research     | Enable responsible experimentation with document-based AI |
-| 📊 Data Analysis   | Support structured extraction and analysis                |
-| 🌐 Accessibility   | Make documentation easier to work with using common tools |
+### 🧑‍🍳 At home
+
+| Everyday situation        | What the archive helps with                                                     |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| "Where's my manual?"      | Find the instructions for an older or discontinued model                        |
+| Buying second-hand        | Check a used appliance's manual, accessories, and safety notes _before_ you buy |
+| Cleaning and care         | Look up the recommended cleaning method so you don't damage the appliance       |
+| Something stopped working | Check the troubleshooting section before paying for a repair                    |
+| Recipes and settings      | Review recommended capacities, speeds, and operating times                      |
+| Safety                    | Confirm what's dishwasher-safe, how long it may run, and what not to do         |
+| Gifting and hand-me-downs | Hand a manual over together with an appliance you pass on                       |
+| Organizing paperwork      | Keep a personal folder of manuals for every appliance you own                   |
+
+### 🏘️ In your community
+
+- 🔧 **Repair cafés and community fix-it events:** volunteers can quickly pull up the right manual for the item on the table.
+- 📚 **Public libraries:** offer a searchable "manuals shelf" so neighbors can find documentation without paying or hunting.
+- 🏫 **Schools and vocational programs:** use real manuals for technical reading, electronics basics, and safe-handling lessons.
+- 🧰 **Makerspaces and hackerspaces:** reference specifications, assembly diagrams, and safety information.
+- 🤝 **Non-profits and charities:** thrift stores and donation programs can check safety information and instructions for donated appliances.
+- 🏠 **Housing and rental groups:** help tenants find instructions for appliances supplied with a rental.
+- 👵 **Seniors and accessibility groups:** build large-print or text-to-speech friendly versions of instructions where permitted.
+- 🌍 **Multilingual communities:** use translation tools to make instructions easier to understand (always verify safety-critical text against the original).
+
+### 🧑‍💻 For learners and builders
+
+- 🧪 Practice **PDF parsing, OCR, and NLP** on real, messy documents.
+- 🗃️ Build a portfolio project such as a searchable manual website or a documentation chatbot.
+- 📈 Learn **data engineering**: crawl, clean, index, and query a real document collection.
+- 🎓 Teachers can design **assignments** such as "find the cleaning instructions for model X and summarize the safety warnings."
+- 🏆 Run a **class or club challenge**: who can extract model numbers most accurately?
+
+### 🧑‍🔧 For professionals
+
+- 🔧 Repair technicians can keep a local reference library for faster diagnosis.
+- 🧑‍💼 Resellers and refurbishers can verify specs and accessories.
+- 🛡️ Safety reviewers and consumer advocates can compare warnings across product generations.
+- 🗄️ Archivists and librarians can catalogue and preserve technical documentation.
+
+> 💡 **Tip:** A simple habit makes a big difference. Whenever you buy a new appliance, find its manual and save the PDF in a folder with the model number in the file name. Future you will be grateful. 🙌
 
 ---
 
-## 🛠️ How Does It Work?
+## 🚀 Project goals
 
-This repository includes a Python-based web scraper that uses Playwright and Chromium to navigate the Cuisinart website.
+| Goal               | Description                                                          |
+| ------------------ | -------------------------------------------------------------------- |
+| 📥 Collection      | Discover and download publicly available product manuals             |
+| 🗂️ Organization    | Keep documentation in one consistent, well-named location            |
+| 🔍 Discoverability | Make documents easy to find by product, model, and topic             |
+| 📖 Preservation    | Help keep historical product knowledge accessible                    |
+| 🎓 Education       | Support learning and technical research                              |
+| 🔧 Maintenance     | Make manufacturer guidance easier to find                            |
+| 🤖 AI research     | Enable responsible, rights-respecting experimentation                |
+| 📊 Data analysis   | Support structured extraction and analytics                          |
+| 🌐 Accessibility   | Make documentation usable with common tools and assistive technology |
 
-The scraper starts from the official manuals page:
+---
 
-[https://www.cuisinart.com/support/manuals/](https://www.cuisinart.com/support/manuals/)
+## 🔨 How it works
 
-It discovers product category pages and searches those pages for PDF documentation.
+The repository contains a Python scraper built with **Playwright** and **Chromium**. It starts at the official manuals page:
 
-### 🔄 Collection Workflow
+👉 <https://www.cuisinart.com/support/manuals/>
+
+It discovers product-category pages, looks through them for PDF links, downloads the documents, and cleans up their filenames.
 
 ```text
-       🌐 Cuisinart Manuals Website
-                    |
-                    v
-          📚 Manuals Listing Page
-                    |
-                    v
-          🔎 Discover Categories
-                    |
-                    v
-          📂 Visit Category Pages
-                    |
-                    v
-             🔍 Find PDF Links
-                    |
-                    v
-          📥 Download PDF Files
-                    |
-                    v
-             🧹 Clean Filenames
-                    |
-                    v
-             📁 PDFs Directory
+     🌐 Cuisinart Manuals Website
+                  |
+                  v
+       📚 Manuals Listing Page
+                  |
+                  v
+        🔎 Discover Categories
+                  |
+                  v
+        📂 Visit Category Pages
+                  |
+                  v
+           🔍 Find PDF Links
+                  |
+                  v
+        📥 Download PDF Files
+                  |
+                  v
+          🧹 Clean Filenames
+                  |
+                  v
+           📁 PDFs/ Directory
 ```
 
-### 🧰 Technologies
+### 🧰 Technology
 
 | Technology          | Purpose                                |
 | ------------------- | -------------------------------------- |
-| Python              | Main programming language              |
+| Python              | Main language                          |
 | Playwright          | Browser automation                     |
-| Chromium            | JavaScript-enabled browser             |
-| asyncio             | Asynchronous execution                 |
-| pathlib             | File and directory management          |
-| logging             | Debugging and execution visibility     |
-| Regular Expressions | URL matching and filename sanitization |
+| Chromium            | JavaScript-capable browser             |
+| `asyncio`           | Asynchronous execution                 |
+| `pathlib`           | File and directory handling            |
+| `logging`           | Debugging and run visibility           |
+| Regular expressions | URL matching and filename sanitization |
 
-Playwright is useful here because modern websites frequently rely on JavaScript to render their content. A browser-based approach allows the scraper to inspect the rendered page rather than relying exclusively on static HTML.
+Playwright is used because modern websites often render their content with JavaScript. A real browser lets the scraper see the page the way a visitor does, rather than relying only on static HTML.
 
 ---
 
-## 📦 Getting Started
+## 📦 Quick start
 
-You can run the scraper locally and build your own documentation collection.
+### ✅ Requirements
 
-### Requirements
+- Python **3.10 or newer** (recommended)
+- `pip`
+- Chromium (installed through Playwright, see below)
+- An internet connection
+- Enough free disk space for the downloaded PDFs
 
-- Python 3.10 or newer recommended.
-- pip.
-- Chromium supported by Playwright.
-- An internet connection.
-- Enough disk space for downloaded PDF documents.
-
-### 1. Clone the Repository
+### ⚡ Install and run
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/PrajwalKoirala638/cuisinart-com-documentation.git
-```
-
-### 2. Enter the Project Directory
-
-```bash
 cd cuisinart-com-documentation
-```
 
-### 3. Create a Virtual Environment
-
-```bash
+# 2. Create and activate a virtual environment
 python3 -m venv .venv
-```
+source .venv/bin/activate          # Linux / macOS
+# .venv\Scripts\activate           # Windows (PowerShell)
 
-### 4. Activate the Virtual Environment
-
-Linux / macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-### 5. Install Playwright
-
-```bash
+# 3. Install Playwright and Chromium
 pip install playwright
-```
-
-### 6. Install Chromium
-
-```bash
 playwright install chromium
-```
 
-### 7. Run the Scraper
-
-```bash
+# 4. Run the scraper
 python3 main.py
 ```
 
-The scraper will visit the manuals website, discover available categories, find PDF documents, and download them into the local `PDFs/` directory.
+The scraper visits the manuals site, discovers categories, finds PDF links, and saves the documents into `PDFs/`.
 
-If the website requires a manual verification step, browser visibility and verification handling should be configured in the scraper before collection begins.
+> 🧩 **Verification pages:** If the website shows a manual verification or bot-check step, run the browser in visible (non-headless) mode so you can complete it yourself. Configure this in `main.py` before starting a collection run.
 
 ---
 
-## 📁 Project Structure
-
-The primary project files are organized around the scraper and its downloaded documentation.
+## 📁 Project structure
 
 ```text
 cuisinart-com-documentation/
 │
-├── 📄 main.py
-│   └── Python Playwright scraper
-│
-├── 📁 PDFs/
-│   └── Downloaded product manuals and documentation
-│
-├── 📄 README.md
-│   └── Project documentation
-│
-└── 📁 .venv/
-    └── Local Python virtual environment
+├── 📄 main.py        # Playwright scraper
+├── 📁 PDFs/          # Downloaded manuals and documentation
+├── 📄 README.md      # You are here
+└── 📁 .venv/         # Local virtual environment (not committed)
 ```
 
-The `PDFs/` directory is where the downloaded documents are stored.
-
-The archive can grow as additional categories and manuals are discovered.
+> 🔒 **Tip:** Add `.venv/` to your `.gitignore`. Decide deliberately whether the downloaded PDFs themselves belong in version control. See [Copyright and responsible use](#-copyright-responsible-use-and-disclaimer).
 
 ---
 
-## 📚 What Can We Build With This Data?
+## 🤝 Being a good web citizen
 
-Collecting the PDFs is only the first step. The real value comes from making the information useful.
+A documentation archive should be a respectful visitor. If you run or modify the scraper, please:
 
-Here are some interesting projects that could be built on top of this collection.
+- 🤖 Check the site's `robots.txt` and terms of service first.
+- 🐢 Keep the request rate low and add short delays between requests.
+- 🔁 Avoid re-downloading files you already have.
+- 🪪 Don't try to bypass access controls or verification checks.
+- 📝 Log what you download and where it came from (source URL, date).
+- 🛑 Stop and reconsider if the site asks automated tools to stay away.
 
-### 🔍 1. Searchable Documentation Website
+This keeps the project sustainable and respectful of the people who run the source website.
 
-Build a website where users can search through the entire collection.
+---
 
-Possible features:
+## 📚 What can we build with this data?
 
-- Search by product name.
-- Search by model number.
-- Search by document title.
-- Filter by product category.
-- Preview PDF documents.
-- Download original manuals.
-- Search inside document contents.
+Collecting PDFs is only step one. The real value comes from making the information useful.
+
+### 🔍 1. Searchable documentation website
+
+- Search by product name, model number, or title.
+- Search _inside_ document contents.
+- Filter by category.
+- Preview PDFs in the browser.
+- Link out to the original manufacturer source.
 - Browse related products.
 
-### 🤖 2. AI Documentation Assistant
+### 🤖 2. AI documentation assistant
 
-Build a chatbot that answers questions using the collected manuals.
+A chatbot that answers questions from the manuals and always shows **document name and page number** so people can verify the answer.
 
-Potential technologies:
+Possible tools: Python, LangChain or LlamaIndex, SQLite/PostgreSQL, Qdrant or Chroma, Sentence Transformers, hosted or local language models.
 
-- Python.
-- LangChain or LlamaIndex.
-- PostgreSQL.
-- Qdrant, Chroma, or another vector database.
-- Sentence Transformers.
-- OpenAI or locally hosted language models.
+### 🔧 3. Repair and troubleshooting knowledge base
 
-The assistant should provide source document names and page references so users can verify the answers.
+Extract troubleshooting content into structured records:
 
-### 🔧 3. Repair and Troubleshooting Knowledge Base
+| Field              | Example                              |
+| ------------------ | ------------------------------------ |
+| Product            | Appliance name                       |
+| Model              | Model identifier                     |
+| Problem            | Issue described in the manual        |
+| Possible cause     | Cause documented by the manufacturer |
+| Recommended action | Manufacturer's documented guidance   |
+| Safety warning     | Relevant warning text                |
+| Source             | Original PDF filename                |
+| Page               | Page number in the manual            |
 
-Extract troubleshooting information and organize it into structured records.
+> ✅ Only include procedures that are **actually documented** in the source. Never present an AI-generated suggestion as manufacturer-approved guidance.
 
-A possible structure:
-
-| Field              | Example                                    |
-| ------------------ | ------------------------------------------ |
-| Product            | Appliance name                             |
-| Model              | Model identifier                           |
-| Problem            | User-reported issue                        |
-| Possible Cause     | Information documented by the manufacturer |
-| Recommended Action | Manufacturer's documented guidance         |
-| Safety Warning     | Relevant safety instructions               |
-| Source             | Original PDF filename                      |
-| Page               | Original manual page number                |
-
-This could become a searchable troubleshooting knowledge base.
-
-Only include procedures actually documented in the source material. Do not invent repair instructions or treat an AI-generated suggestion as manufacturer-approved guidance.
-
-### 🧠 4. Product Knowledge Graph
-
-A knowledge graph could connect products, models, components, documents, specifications, and maintenance information.
-
-For example:
+### 🧠 4. Product knowledge graph
 
 ```text
-             Cuisinart
-                 |
-                 v
-              Product
-                 |
-                 v
+              Cuisinart
+                  |
+                  v
+               Product
+                  |
+                  v
              Model Number
-                 |
-       +---------+---------+
-       |         |         |
-       v         v         v
-     Manual   Features   Category
-       |
-       v
-    Sections
-       |
-  +----+-----+
-  |          |
-  v          v
-Safety   Maintenance
+                  |
+        +---------+---------+
+        |         |         |
+        v         v         v
+      Manual   Features   Category
+        |
+        v
+     Sections
+        |
+   +----+-----+
+   |          |
+   v          v
+ Safety    Maintenance
 Warnings  Instructions
 ```
 
-This makes it possible to discover relationships between different pieces of documentation.
-
-### 📊 5. Data Science and Analytics
-
-Extracting structured information from manuals can support interesting analysis.
-
-For example:
+### 📊 5. Data science and analytics
 
 - How many product categories exist?
-- Which product models have multiple manuals?
-- Which manuals contain installation instructions?
-- What safety topics appear most frequently?
-- How do specifications differ across product generations?
-- Which products have the most comprehensive documentation?
-- How frequently are particular components or features mentioned?
+- Which models have more than one manual?
+- Which safety topics appear most often?
+- How do specifications change across generations?
+- Which products have the most thorough documentation?
 
-The resulting information could be analyzed using Python, Pandas, SQL, or visualization tools.
+### 🧑‍🏫 6. Educational datasets and exercises
 
-### 🧑‍🏫 6. Educational Datasets
+Great practice material for PDF parsing, OCR, NLP, information retrieval, vector databases, knowledge graphs, and document classification. For example, train a classifier to label sections such as _Introduction, Installation, Operation, Cleaning, Maintenance, Troubleshooting, Safety,_ and _Warranty_.
 
-The collection could provide real-world material for students learning:
+### ♿ 7. Accessibility tools
 
-- PDF parsing.
-- Optical Character Recognition (OCR).
-- Natural Language Processing (NLP).
-- Information retrieval.
-- Machine learning.
-- Vector databases.
-- Knowledge graph construction.
-- Search engine development.
-- Document classification.
+- Text-to-speech versions of instructions.
+- High-contrast or large-print layouts.
+- Plain-language summaries (clearly labeled as summaries, with the original linked).
+- Screen-reader-friendly structured text.
 
-For example, students could develop a model that identifies sections such as:
+### 📱 8. Personal and community tools
 
-- Introduction.
-- Installation.
-- Operating Instructions.
-- Cleaning.
-- Maintenance.
-- Troubleshooting.
-- Safety.
-- Warranty.
-
-This is a practical way to learn how data engineering and AI systems work with unstructured documents.
+- A **"My Appliances"** tracker: model, purchase date, manual, and care schedule.
+- A **QR-code sticker** on an appliance that links to its manual.
+- A **community manual library** for a repair café or neighborhood group.
+- A **reminder app** for descaling, filter changes, and cleaning, based on documented intervals.
 
 ---
 
-## 🧪 Recommended Data Processing Pipeline
+## 🧪 Recommended data-processing pipeline
 
-PDF documents are not automatically ready for AI or analytical applications.
+PDFs are not automatically ready for analysis or AI. Some contain selectable text; others are scans, diagrams, or tables.
 
-Some contain selectable text, while others may contain scanned pages, diagrams, tables, and images.
+### Step 1: Metadata extraction
 
-A useful next step is to process the documents into structured formats.
+Capture filename, title, page count, file size, PDF creation date (if present), source URL, and product model (when identifiable).
 
-### Step 1: PDF Metadata Extraction
+### Step 2: Text extraction
 
-Extract information such as:
+Extract text page by page, **keeping page boundaries**. Useful libraries: PyMuPDF, pdfplumber, pypdf.
 
-- Filename.
-- Document title.
-- Page count.
-- PDF creation date, when available.
-- PDF metadata.
-- File size.
-- Source URL.
-- Product model, when identifiable.
+### Step 3: OCR (for scanned pages)
 
-### Step 2: Text Extraction
+Tools: Tesseract, OCRmyPDF, PaddleOCR.
 
-Extract text from each document while preserving page boundaries.
+### Step 4: Structured metadata
 
-Useful libraries include:
-
-- PyMuPDF.
-- pdfplumber.
-- pypdf.
-
-### Step 3: OCR
-
-For scanned documents, use Optical Character Recognition to convert page images into searchable text.
-
-Possible tools:
-
-- Tesseract.
-- OCRmyPDF.
-- PaddleOCR.
-
-### Step 4: Structured Metadata
-
-Store the extracted information in JSON, CSV, or a database.
-
-Example JSON structure:
+Store results as JSON, CSV, or in a database. A suggested JSON shape:
 
 ```json
 {
@@ -586,165 +484,243 @@ Example JSON structure:
     "model_number": null,
     "category": null,
     "source_url": null,
-    "page_count": null
+    "page_count": null,
+    "sha256": null,
+    "downloaded_at": null
   },
   "sections": [
     {
       "title": "Important Safeguards",
       "page": 1,
       "content": "Extracted document text..."
-    },
-    {
-      "title": "Operating Instructions",
-      "page": 4,
-      "content": "Extracted document text..."
     }
   ]
 }
 ```
 
-The example above is a suggested data format, not a claim that every PDF has already been processed.
+_This is a suggested format, not a claim that every PDF has already been processed._
 
-### Step 5: Search Indexing
+### Step 5: Search indexing
 
-Index the extracted text using a search engine or vector database.
+Index the text with a search engine or vector database so users can search by exact keyword **and** by meaning.
 
-This allows users to search by both exact keywords and semantic meaning.
+### Step 6: Quality assurance
 
-### Step 6: Quality Assurance
-
-Validate extracted content against the original documents.
-
-Pay particular attention to:
-
-- Numbers and measurements.
-- Model identifiers.
-- Electrical specifications.
-- Safety warnings.
-- Tables.
-- Diagrams.
-- Page references.
-
-Incorrect extraction can create misleading results, especially when technical instructions are involved.
+Compare extracted content with the originals, paying special attention to numbers, model identifiers, electrical specifications, safety warnings, tables, diagrams, and page references. Wrong extraction can produce misleading results, especially for safety-related instructions.
 
 ---
 
-## ❤️ Why Open Documentation Collections Are Valuable
+## 💻 Starter code
 
-Information is most useful when people can actually find and understand it.
+These small examples are **illustrative starting points** for working with the downloaded PDFs. They are not part of `main.py`.
 
-A centralized documentation archive can benefit many different groups.
+### 📋 Build a simple index of downloaded PDFs
 
-| Who benefits?         | Potential value                                             |
-| --------------------- | ----------------------------------------------------------- |
-| 🏠 Appliance Owners   | Find operating and maintenance instructions                 |
-| 🔧 Repair Technicians | Locate relevant manufacturer documentation                  |
-| 🎓 Students           | Learn from real technical documents                         |
-| 👨‍🏫 Educators          | Develop practical teaching materials                        |
-| 👩‍💻 Developers         | Build search and document-processing applications           |
-| 🔬 Researchers        | Study technical documentation and product evolution         |
-| 🤖 AI Developers      | Experiment with document retrieval and knowledge extraction |
-| 📚 Archivists         | Preserve historical technical information                   |
+```python
+# build_index.py: create a CSV inventory of everything in PDFs/
+import csv
+import hashlib
+from pathlib import Path
 
-The broader idea is that useful technical knowledge should be easier to discover, understand, and preserve.
+from pypdf import PdfReader  # pip install pypdf
 
----
+PDF_DIR = Path("PDFs")
+rows = []
 
-## 🗺️ Future Roadmap
+for pdf in sorted(PDF_DIR.glob("*.pdf")):
+    try:
+        reader = PdfReader(pdf)
+        pages = len(reader.pages)
+        title = (reader.metadata.title if reader.metadata else None) or ""
+    except Exception as exc:  # corrupted or unusual PDFs
+        pages, title = 0, f"ERROR: {exc}"
 
-There is plenty of room to expand this project.
+    rows.append({
+        "filename": pdf.name,
+        "title": title,
+        "pages": pages,
+        "size_kb": round(pdf.stat().st_size / 1024, 1),
+        "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
+    })
 
-- [x] Create a Python-based scraper.
-- [x] Use Playwright and Chromium for browser automation.
-- [x] Discover manuals categories.
-- [x] Identify PDF document links.
-- [x] Download PDF documents.
-- [x] Sanitize downloaded filenames.
-- [ ] Improve category and pagination discovery.
-- [ ] Maintain a structured index of downloaded documents.
-- [ ] Extract PDF metadata automatically.
-- [ ] Extract text from every PDF.
-- [ ] Add OCR for scanned documents.
-- [ ] Identify product names and model numbers.
-- [ ] Classify manual sections automatically.
-- [ ] Generate searchable JSON metadata.
-- [ ] Build a full-text search interface.
-- [ ] Develop an AI-powered documentation assistant.
-- [ ] Add source citations and page references to AI responses.
-- [ ] Create a product and documentation knowledge graph.
-- [ ] Develop data quality and duplicate detection tools.
-- [ ] Expand the archive with additional documentation sources where permitted.
+with open("index.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+    writer.writeheader()
+    writer.writerows(rows)
 
----
+print(f"Indexed {len(rows)} PDFs → index.csv")
+```
 
-## 🤝 Contributions
+### 🔎 Extract text page by page
 
-Contributions, suggestions, and ideas are welcome! 🎉
+```python
+# extract_text.py: save one JSON file per PDF, preserving page numbers
+import json
+from pathlib import Path
 
-There are many ways to help improve this project.
+import fitz  # PyMuPDF: pip install pymupdf
 
-You can contribute by:
+OUT = Path("extracted")
+OUT.mkdir(exist_ok=True)
 
-- 🐛 Reporting bugs.
-- 💡 Suggesting new features.
-- 🧹 Improving the scraper.
-- 📚 Improving documentation.
-- 🔍 Identifying missing product categories.
-- 🧠 Building document-processing tools.
-- 🤖 Experimenting with responsible AI applications.
-- 🧪 Improving PDF extraction and OCR.
-- 🛠️ Developing search and indexing functionality.
+for pdf in Path("PDFs").glob("*.pdf"):
+    with fitz.open(pdf) as doc:
+        pages = [
+            {"page": i + 1, "text": page.get_text()}
+            for i, page in enumerate(doc)
+        ]
+    (OUT / f"{pdf.stem}.json").write_text(
+        json.dumps({"filename": pdf.name, "pages": pages}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+```
 
-If you find a problem or have an idea, feel free to open a GitHub issue.
+### 🕵️ Find duplicates
 
-Repository:
-
-[https://github.com/PrajwalKoirala638/cuisinart-com-documentation](https://github.com/PrajwalKoirala638/cuisinart-com-documentation)
+Using the `sha256` column from `index.csv`, identical hashes mean identical files, which makes it easy to spot and remove duplicates.
 
 ---
 
-## ⚖️ Copyright, Responsible Use, and Disclaimer
+## 🩺 Troubleshooting
 
-This is an independent documentation collection and research project.
+| Problem                                  | Things to try                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `playwright: command not found`          | Activate your virtual environment, then run `pip install playwright` again               |
+| Chromium fails to launch                 | Run `playwright install chromium`. On Linux you may also need `playwright install-deps`  |
+| Pages load but no PDFs are found         | The site layout may have changed. Inspect the page and update the selectors in `main.py` |
+| A verification or bot-check page appears | Run in visible mode and complete it manually (see [Quick start](#-quick-start))          |
+| Downloads time out                       | Check your connection, increase timeouts, and add delays between requests                |
+| Strange or duplicate filenames           | Review the filename-sanitization logic and check for repeated links on different pages   |
+| Some PDFs have no extractable text       | They are likely scans. Use OCR (Step 3 above)                                            |
 
-**This project is not affiliated with, endorsed by, sponsored by, or officially associated with Cuisinart or its parent companies.**
+---
 
-Cuisinart and its associated product names, logos, trademarks, and other brand assets belong to their respective owners.
+## ❓ FAQ
 
-The documentation collected from external websites may be protected by copyright or other intellectual property rights.
+**Is this an official Cuisinart project?**
+No. It is independent. See the [disclaimer](#-copyright-responsible-use-and-disclaimer).
 
-Please keep the following in mind:
+**Can I use these manuals to train an AI model?**
+Not automatically. Check the copyright, licensing, and terms of the source first. Retrieval over documents for personal or internal use is a different matter from training or redistributing, but you are still responsible for respecting usage rights.
 
-1. 📄 Original documents remain the property of their respective copyright holders.
+**Can I redistribute the PDFs?**
+Don't assume so. The originals belong to their copyright holders. Link to the official source whenever you can.
+
+**My appliance isn't in the archive. What can I do?**
+Check the official Cuisinart support site, search by model number (usually on a label on the base or back), or [open an issue](https://github.com/PrajwalKoirala638/cuisinart-com-documentation/issues) so category coverage can be improved.
+
+**Can I trust AI answers built on these manuals?**
+Treat them as a convenience, not as authority. Always verify important details (especially safety information) against the original PDF.
+
+**Why Playwright instead of simple HTTP requests?**
+Many pages render content with JavaScript, so a real browser sees what a visitor sees.
+
+---
+
+## 🧭 Roadmap
+
+**Done ✅**
+
+- [x] Python scraper
+- [x] Playwright + Chromium browser automation
+- [x] Discover manual categories
+- [x] Identify PDF links
+- [x] Download PDFs
+- [x] Sanitize filenames
+
+**Next 🔜**
+
+- [ ] Improve category and pagination discovery
+- [ ] Skip already-downloaded files and support resuming
+- [ ] Polite rate limiting and `robots.txt` checks
+- [ ] Maintain a structured index (`index.csv` / JSON) of downloads, with source URLs and hashes
+- [ ] Extract PDF metadata automatically
+- [ ] Extract text from every PDF
+- [ ] Add OCR for scanned documents
+- [ ] Identify product names and model numbers
+
+**Later 🌅**
+
+- [ ] Classify manual sections automatically
+- [ ] Generate searchable JSON metadata
+- [ ] Build a full-text search interface
+- [ ] Build an AI documentation assistant with citations and page references
+- [ ] Create a product and documentation knowledge graph
+- [ ] Add duplicate detection and data-quality tools
+- [ ] Add accessibility-focused outputs (text-to-speech, large print)
+- [ ] Add configuration options (output folder, delays, headless mode)
+- [ ] Add automated tests and CI
+- [ ] Expand the archive with additional documentation sources where permitted
+
+---
+
+## 🙌 Contributing
+
+Contributions, suggestions, and ideas are very welcome! 🎉
+
+**Ways to help**
+
+- 🐛 Report bugs.
+- 💡 Suggest features.
+- 🧹 Improve the scraper.
+- 📚 Improve the documentation.
+- 🔍 Point out missing product categories.
+- 🧠 Build document-processing tools.
+- 🧪 Improve PDF extraction and OCR.
+- 🛠️ Work on search and indexing.
+- 🤖 Experiment responsibly with AI applications.
+
+**How to contribute**
+
+1. 🍴 Fork the repository.
+2. 🌿 Create a branch: `git checkout -b feature/my-improvement`
+3. ✍️ Make your changes and test them.
+4. 💾 Commit with a clear message.
+5. 📬 Open a pull request describing what you changed and why.
+
+Found a problem or have an idea? [Open a GitHub issue](https://github.com/PrajwalKoirala638/cuisinart-com-documentation/issues). 💬
+
+---
+
+## 📜 Copyright, responsible use, and disclaimer
+
+This is an **independent** documentation collection and research project.
+
+**It is not affiliated with, endorsed by, sponsored by, or officially associated with Cuisinart or its parent companies.**
+
+Cuisinart and associated product names, logos, trademarks, and brand assets belong to their respective owners. Documentation collected from external websites may be protected by copyright or other intellectual property rights.
+
+Please keep in mind:
+
+1. 📄 Original documents remain the property of their copyright holders.
 2. 🔗 Refer to the original manufacturer or authorized source whenever possible.
-3. ⚖️ Respect applicable copyright laws, licensing terms, and website terms of service.
-4. 🚫 Do not assume that publicly accessible documents may be freely redistributed or used for commercial purposes.
-5. 🤖 Do not assume that document availability grants permission for AI training or dataset redistribution.
-6. 🔧 Always follow official safety instructions and consult qualified professionals when necessary.
+3. ⚖️ Respect applicable copyright law, licensing terms, and website terms of service.
+4. 🚫 Do not assume publicly accessible documents may be freely redistributed or used commercially.
+5. 🤖 Do not assume availability grants permission for AI training or dataset redistribution.
+6. 🔧 Follow official safety instructions and consult qualified professionals when needed.
 7. 📖 Verify important technical information against the original document.
+8. 📨 If you are a rights holder and have concerns about any content, please open an issue and it will be reviewed promptly.
 
 This archive is intended to support documentation discovery, preservation, education, and research, subject to applicable rights and permissions.
 
 ---
 
-## 🌱 The Bigger Picture
+## 🌱 The bigger picture
 
-This project starts with something relatively simple: collecting product manuals.
+This project starts with something simple: collecting product manuals. But it can grow into something much more useful.
 
-But it can grow into something much more useful.
+Imagine a student learning how technical documentation is structured. A developer experimenting with semantic search. A neighbor at a repair café finding the right instructions in seconds. An appliance owner rescuing a beloved older product instead of throwing it away. A teacher turning real manuals into engaging lessons.
 
-Imagine having a structured archive where people can find documentation for products that are difficult to research, search through thousands of pages in seconds, understand technical information using AI, and build educational tools using real-world engineering documents.
+All of that begins with preserving and organizing information.
 
-Imagine a student learning how technical documentation is structured, a developer experimenting with semantic search, or an appliance owner locating the correct operating instructions for an older product.
+**Documentation is more than a pile of PDF files. It is knowledge, history, education, and a foundation for building better tools, and for helping each other.** ❤️
 
-All of these possibilities begin with preserving and organizing information.
+If you find this useful, please consider ⭐ **starring the repository** and sharing it with developers, educators, researchers, repair enthusiasts, and documentation lovers.
 
-**Documentation is more than a collection of PDF files. It is knowledge, history, education, and a foundation for building better tools.** ❤️
-
-Thank you for visiting, exploring, and contributing to this project!
-
-If you find the idea useful, consider giving the repository a ⭐ on GitHub and sharing it with other developers, educators, researchers, and documentation enthusiasts.
+<div align="center">
 
 ### Happy exploring! 🚀
 
 **Repository:** [PrajwalKoirala638/cuisinart-com-documentation](https://github.com/PrajwalKoirala638/cuisinart-com-documentation)
+
+</div>
